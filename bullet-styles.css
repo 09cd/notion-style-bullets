@@ -1,0 +1,26 @@
+.markdown-rendered ul > li,
+.markdown-source-view.is-live-preview .HyperMD-list-line:has(.list-bullet) {
+    --list-indent: 1.5em;
+    --list-spacing: 0.1em;
+    --indentation-guide-width: 0px;
+}
+
+.markdown-rendered li > ul {
+    --indentation-guide-width: 0px;
+}
+
+.markdown-rendered ul > li:not(.task-list-item) > .list-bullet,
+.markdown-source-view.is-live-preview .HyperMD-list-line .list-bullet {
+    width: 0.9em;
+    margin-inline-end: 0.25em;
+    --list-bullet-size: 5px;
+    --list-marker-color: var(--notion-style-bullets-fill, var(--text-normal));
+    --list-marker-color-hover: var(--text-normal);
+}
+
+.markdown-rendered ul > li:not(.task-list-item) > .list-bullet::after,
+.markdown-source-view.is-live-preview .HyperMD-list-line .list-bullet::after {
+    box-sizing: border-box;
+    border-radius: var(--notion-style-bullets-radius, 50%);
+    border: var(--notion-style-bullets-border, none);
+}
