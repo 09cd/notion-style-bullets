@@ -1,5 +1,5 @@
 .markdown-rendered ul > li,
-.markdown-source-view.is-live-preview .HyperMD-list-line:has(.list-bullet) {
+.markdown-source-view.is-live-preview .HyperMD-list-line:not(.HyperMD-task-line, .HyperMD-list-line-nobullet) {
     --list-indent: 1.5em;
     --list-spacing: 0.1em;
     --indentation-guide-width: 0px;

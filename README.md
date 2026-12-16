@@ -10,7 +10,7 @@ Give your Obsidian bullet lists a Notion-inspired look in Reading view and Live 
 
 ## Build and release
 
-Run `npm run build` with Node.js installed. The build has no package dependencies. The release tag must match the version in `manifest.json`, for example `1.0.0`. Attach `main.js`, `manifest.json`, and the generated `styles.css` as separate release assets. Submit the public GitHub repository through the Obsidian Community directory for the first release. [Obsidian's submission guide](https://docs.obsidian.md/Plugins/Releasing/Submit%20your%20plugin)
+Run `npm ci` and `npm run build` with Node.js installed. The build has no package dependencies. To publish an update, bump the version in `manifest.json`, then push a matching Git tag, for example `1.0.1`. GitHub Actions builds the plugin, attests the provenance of the files, and publishes them as three separate release assets.
 
 ## License
 
