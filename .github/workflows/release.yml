@@ -4,10 +4,21 @@ on:
   push:
     tags:
       - '*.*.*'
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing version tag to release
+        required: true
+        type: string
+
+concurrency:
+  group: release-${{ inputs.release_tag || github.ref_name }}
 
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
     permissions:
       contents: write
       id-token: write
@@ -15,6 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: refs/tags/${{ env.RELEASE_TAG }}
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
@@ -22,7 +34,7 @@ jobs:
           package-manager-cache: false
       - name: Validate release version
         run: |
-          node -e 'const { version } = require("./manifest.json"); if (!/^\d+\.\d+\.\d+$/.test(version) || version !== process.env.GITHUB_REF_NAME) throw new Error("Tag must match manifest version");'
+          node -e 'const { version } = require("./manifest.json"); if (!/^\d+\.\d+\.\d+$/.test(version) || version !== process.env.RELEASE_TAG) throw new Error("Tag must match manifest version");'
       - name: Build
         run: |
           npm ci
@@ -38,5 +50,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" main.js manifest.json styles.css \
-            --verify-tag --title "Notion Style Bullets $GITHUB_REF_NAME" --generate-notes
+          gh release create "$RELEASE_TAG" main.js manifest.json styles.css \
+            --verify-tag --title "Notion Style Bullets $RELEASE_TAG" --generate-notes
