@@ -3,7 +3,7 @@ import { copyFileSync, readFileSync, writeFileSync } from "node:fs";
 const baseStyles = readFileSync(new URL("./bullet-styles.css", import.meta.url), "utf8");
 const shapes = [
     { radius: "50%", border: "none" },
-    { radius: "50%", border: "1px solid var(--text-normal)", fill: "transparent" },
+    { radius: "50%", border: "max(1px, 0.0625em) solid var(--text-normal)", fill: "transparent" },
     { radius: "0", border: "none" },
 ];
 
