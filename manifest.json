@@ -1,7 +1,7 @@
 {
   "id": "notion-style-bullets",
   "name": "Notion Style Bullets",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "minAppVersion": "1.15.1",
   "description": "Style nested bullet lists with alternating filled circles, hollow circles, and squares in Reading view and Live Preview.",
   "author": "Chen Yang Diep",
