@@ -5,6 +5,10 @@
     --indentation-guide-width: 0px;
 }
 
+.markdown-source-view.is-live-preview .HyperMD-list-line:not(.HyperMD-task-line, .HyperMD-list-line-nobullet) {
+    --indentation-guide-width-active: 0px;
+}
+
 .markdown-rendered li > ul {
     --indentation-guide-width: 0px;
 }
