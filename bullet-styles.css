@@ -15,6 +15,20 @@
     --indentation-guide-width: 0px;
 }
 
+/* Obsidian only adds the inner spacing span when indentation guides are enabled. */
+.markdown-source-view.is-live-preview .HyperMD-list-line-nobullet > .cm-hmd-list-indent {
+    padding-inline-start: calc(var(--list-indent-editing) + var(--list-marker-space));
+}
+
+.markdown-source-view.mod-cm6.is-live-preview .HyperMD-list-line-nobullet > .cm-hmd-list-indent > .cm-indent-spacing:last-child {
+    padding-inline-start: 0;
+}
+
+/* A continuation line should not start a new fold. Keep existing folds reopenable. */
+.markdown-source-view.is-live-preview .HyperMD-list-line-nobullet .cm-fold-indicator:not(.is-collapsed) {
+    display: none;
+}
+
 .markdown-rendered li > ul {
     --indentation-guide-width: 0px;
 }
@@ -39,11 +53,13 @@
     margin-inline-end: 0.25em;
     --list-bullet-size: clamp(0.3125em, 0.5em - 2.625px, 0.375em);
     --list-marker-color: var(--notion-style-bullets-fill, var(--text-normal));
-    --list-marker-color-hover: var(--text-normal);
+    --list-marker-color-hover: var(--list-marker-color);
 }
 
 .markdown-rendered ul > li:not(.task-list-item) > .list-bullet::after,
 .markdown-source-view.is-live-preview .HyperMD-list-line .list-bullet::after {
+    /* Obsidian uses this color for the ring around a hovered bullet. */
+    --background-modifier-hover: transparent;
     box-sizing: border-box;
     border-radius: var(--notion-style-bullets-radius, 50%);
     border: var(--notion-style-bullets-border, none);
