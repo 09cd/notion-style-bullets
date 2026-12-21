@@ -29,6 +29,18 @@
     display: none;
 }
 
+.markdown-source-view.is-live-preview :is(.notion-style-bullets-fold-tail, .notion-style-bullets-continuation-only) .cm-fold-indicator {
+    display: none;
+}
+
+.markdown-source-view.is-live-preview .notion-style-bullets-fold-owner .cm-fold-indicator .collapse-indicator {
+    opacity: 1;
+}
+
+.markdown-source-view.is-live-preview .notion-style-bullets-fold-owner .cm-fold-indicator svg.svg-icon {
+    transform: rotate(calc(var(--direction) * -1 * 90deg));
+}
+
 .markdown-rendered li > ul {
     --indentation-guide-width: 0px;
 }
@@ -54,12 +66,14 @@
     --list-bullet-size: clamp(0.3125em, 0.5em - 2.625px, 0.375em);
     --list-marker-color: var(--notion-style-bullets-fill, var(--text-normal));
     --list-marker-color-hover: var(--list-marker-color);
+    --list-marker-color-collapsed: var(--list-marker-color);
 }
 
 .markdown-rendered ul > li:not(.task-list-item) > .list-bullet::after,
 .markdown-source-view.is-live-preview .HyperMD-list-line .list-bullet::after {
-    /* Obsidian uses this color for the ring around a hovered bullet. */
+    /* Obsidian uses these colors for the rings around hovered and folded bullets. */
     --background-modifier-hover: transparent;
+    --background-modifier-active-hover: transparent;
     box-sizing: border-box;
     border-radius: var(--notion-style-bullets-radius, 50%);
     border: var(--notion-style-bullets-border, none);
