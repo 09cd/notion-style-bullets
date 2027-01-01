@@ -4,6 +4,14 @@ Give your Obsidian bullet lists a Notion-inspired look in Reading view and Live 
 
 ![Nested bullet list in dark mode with filled circles, hollow circles, and squares](./images/nested-bullets.png)
 
+## Install in Obsidian
+
+1. Open **Settings → Community plugins**. If prompted, select **Turn on community plugins**.
+2. Select **Browse**, search for **Notion Style Bullets**, and open the plugin.
+3. Select **Install**, then **Enable**.
+
+You can also open the plugin from its [Community Directory page](https://community.obsidian.md/plugins/notion-style-bullets) using **Add to Obsidian**.
+
 ## Install manually
 
 1. Download `main.js`, `manifest.json`, and `styles.css` from the same GitHub release. When working from source, run `npm run build` first to generate `main.js` and `styles.css`.
